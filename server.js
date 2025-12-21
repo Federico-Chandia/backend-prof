@@ -13,6 +13,7 @@ const ReservasController = require('./controllers/reservasController');
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Middleware de seguridad
 app.use(helmet({
@@ -151,6 +152,7 @@ try {
 } catch (err) {
   console.error('Error inicializando sockets:', err);
 }
+app.use(express.json());
 
 server.listen(PORT, () => {
   console.log(`🚀 Servidor corriendo en puerto ${PORT}`);
