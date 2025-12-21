@@ -1,5 +1,5 @@
 const rateLimit = require('express-rate-limit');
-
+app.set('trust proxy', 1);
 // Rate limiting para prevenir ataques de fuerza bruta
 const createRateLimit = (windowMs = 150 * 60 * 1000, max = 1000) => {
   return rateLimit({

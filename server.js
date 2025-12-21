@@ -34,6 +34,9 @@ app.use(generalLimiter);
 // app.use(validateContentType);
 app.use(sanitizeInput);
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 app.use(cors({
   origin: process.env.NODE_ENV === 'production' 
     ? [process.env.FRONTEND_URL]

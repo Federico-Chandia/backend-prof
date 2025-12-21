@@ -139,9 +139,9 @@ router.post('/login', [
     if (!errors.isEmpty()) {
       return res.status(400).json({ errors: errors.array() });
     }
-
+console.log('Body recibido:', req.body);
     const { email, password } = req.body;
-
+console.log('Headers:', req.headers);
     // Verificar usuario
     const user = await User.findOne({ email });
     if (!user) {
